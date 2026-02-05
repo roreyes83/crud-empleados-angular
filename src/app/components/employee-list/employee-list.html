@@ -1,0 +1,51 @@
+<div class="container">
+  <h2>Lista de Empleados</h2>
+  
+  <button class="btn-add" (click)="addEmployee()">
+    + Agregar Empleado
+  </button>
+
+  <div *ngIf="loading" class="loading">Cargando...</div>
+
+  <table *ngIf="!loading && employees.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Puesto</th>
+        <th>Departamento</th>
+        <th>Fecha Contratación</th>
+        <th>Salario</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let employee of employees">
+        <td>{{ employee.id }}</td>
+        <td>{{ employee.firstName }}</td>
+        <td>{{ employee.lastName }}</td>
+        <td>{{ employee.email }}</td>
+        <td>{{ employee.phone }}</td>
+        <td>{{ employee.position }}</td>
+        <td>{{ employee.department }}</td>
+        <td>{{ employee.hireDate | date:'dd/MM/yyyy' }}</td>
+        <td>{{ employee.salary | currency:'USD' }}</td>
+        <td>
+          <button class="btn-edit" (click)="editEmployee(employee.id!)">
+            Editar
+          </button>
+          <button class="btn-delete" (click)="deleteEmployee(employee.id!)">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && employees.length === 0" class="no-data">
+    No hay empleados registrados
+  </div>
+</div>
